@@ -39,25 +39,26 @@ const SpecificationCard = ({ id, parameter, value, accentColor = "green" }) => {
 };
 
 const SpecificationTable = ({ data, accentColor = "green", headers }) => {
-  const headerBgColor = accentColor === "green" ? "bg-green-100" : "bg-blue-100";
+  const headerBgColor = accentColor === "green" ? "bg-green-600" : "bg-blue-600";
+  const rowHoverColor = accentColor === "green" ? "hover:bg-green-50" : "hover:bg-blue-50";
 
   return (
-    <div className="overflow-x-auto -mx-4 sm:mx-0">
+    <div className="overflow-x-auto -mx-4 sm:mx-0 rounded-lg shadow-sm">
       <div className="inline-block min-w-full align-middle px-4 sm:px-0">
-        <table className="min-w-full border-collapse border border-gray-300 text-sm sm:text-base">
+        <table className="min-w-full border-collapse border-2 border-gray-300 text-base sm:text-lg">
           <thead>
             <tr className={headerBgColor}>
-              <th className="border border-gray-300 px-2 sm:px-4 py-2 text-left whitespace-nowrap">{headers.id}</th>
-              <th className="border border-gray-300 px-2 sm:px-4 py-2 text-left">{headers.parameter}</th>
-              <th className="border border-gray-300 px-2 sm:px-4 py-2 text-left">{headers.value}</th>
+              <th className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-left text-white font-bold whitespace-nowrap">{headers.id}</th>
+              <th className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-left text-white font-bold">{headers.parameter}</th>
+              <th className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-left text-white font-bold">{headers.value}</th>
             </tr>
           </thead>
           <tbody>
             {data.map((item, index) => (
-              <tr key={item.id} className={index % 2 === 1 ? "bg-gray-50" : ""}>
-                <td className="border border-gray-300 px-2 sm:px-4 py-2 whitespace-nowrap">{item.id}</td>
-                <td className="border border-gray-300 px-2 sm:px-4 py-2">{item.parameter}</td>
-                <td className="border border-gray-300 px-2 sm:px-4 py-2">{item.value}</td>
+              <tr key={item.id} className={`${index % 2 === 1 ? "bg-gray-100" : "bg-white"} ${rowHoverColor} transition-colors`}>
+                <td className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 whitespace-nowrap text-gray-900 font-semibold">{item.id}</td>
+                <td className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-gray-900 font-medium">{item.parameter}</td>
+                <td className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-gray-800 font-medium">{item.value}</td>
               </tr>
             ))}
           </tbody>
@@ -73,7 +74,7 @@ const SpecificationsSection = ({ title, data, accentColor, headers }) => {
       <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">{title}</h2>
       
       {/* Mobile: Card Layout */}
-      <div className="grid gap-2 sm:hidden">
+      <div className="grid gap-3 sm:hidden">
         {data.map((item) => (
           <SpecificationCard
             key={item.id}
