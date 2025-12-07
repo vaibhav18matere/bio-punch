@@ -20,19 +20,18 @@ const ENGLISH_SPECIFICATIONS = [
 
 const SpecificationCard = ({ id, parameter, value, accentColor = "green" }) => {
   const bgColor = accentColor === "green" ? "bg-green-50" : "bg-blue-50";
-  const borderColor = accentColor === "green" ? "border-green-200" : "border-blue-200";
-  const idBgColor = accentColor === "green" ? "bg-green-100" : "bg-blue-100";
-  const idTextColor = accentColor === "green" ? "text-green-700" : "text-blue-700";
+  const borderColor = accentColor === "green" ? "border-green-300" : "border-blue-300";
+  const idBgColor = accentColor === "green" ? "bg-green-600" : "bg-blue-600";
 
   return (
-    <div className={`${bgColor} ${borderColor} border rounded-lg p-3 sm:p-4`}>
-      <div className="flex items-start gap-2 sm:gap-3">
-        <span className={`${idBgColor} ${idTextColor} text-xs sm:text-sm font-semibold px-2 py-1 rounded shrink-0`}>
+    <div className={`${bgColor} ${borderColor} border-2 rounded-lg p-4 sm:p-5`}>
+      <div className="flex items-start gap-3 sm:gap-4">
+        <span className={`${idBgColor} text-white text-sm sm:text-base font-bold px-3 py-1.5 rounded shrink-0`}>
           {id}
         </span>
         <div className="flex-1 min-w-0">
-          <p className="text-gray-800 font-medium text-sm sm:text-base break-words">{parameter}</p>
-          <p className="text-gray-600 text-sm sm:text-base mt-1 break-words">{value}</p>
+          <p className="text-gray-900 font-semibold text-base sm:text-lg break-words">{parameter}</p>
+          <p className="text-gray-700 font-medium text-base sm:text-lg mt-1.5 break-words">{value}</p>
         </div>
       </div>
     </div>
