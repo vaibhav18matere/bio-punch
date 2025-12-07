@@ -21,17 +21,17 @@ const ENGLISH_SPECIFICATIONS = [
 const SpecificationCard = ({ id, parameter, value, accentColor = "green" }) => {
   const bgColor = accentColor === "green" ? "bg-green-50" : "bg-blue-50";
   const borderColor = accentColor === "green" ? "border-green-300" : "border-blue-300";
-  const idBgColor = accentColor === "green" ? "bg-green-600" : "bg-blue-600";
+  const idBgColor = accentColor === "green" ? "bg-green-700" : "bg-blue-700";
 
   return (
-    <div className={`${bgColor} ${borderColor} border-2 rounded-lg p-4 sm:p-5`}>
+    <div className={`${bgColor} ${borderColor} border-2 rounded-xl p-4 sm:p-5 shadow-sm`}>
       <div className="flex items-start gap-3 sm:gap-4">
-        <span className={`${idBgColor} text-white text-sm sm:text-base font-bold px-3 py-1.5 rounded shrink-0`}>
+        <span className={`${idBgColor} text-white text-sm sm:text-base font-bold px-3 py-2 rounded-lg shrink-0 tracking-wide`}>
           {id}
         </span>
         <div className="flex-1 min-w-0">
-          <p className="text-gray-900 font-semibold text-base sm:text-lg break-words">{parameter}</p>
-          <p className="text-gray-700 font-medium text-base sm:text-lg mt-1.5 break-words">{value}</p>
+          <p className="text-gray-900 font-bold text-lg sm:text-xl break-words tracking-tight leading-snug">{parameter}</p>
+          <p className="text-gray-600 font-semibold text-base sm:text-lg mt-2 break-words tabular-nums">{value}</p>
         </div>
       </div>
     </div>
@@ -39,26 +39,27 @@ const SpecificationCard = ({ id, parameter, value, accentColor = "green" }) => {
 };
 
 const SpecificationTable = ({ data, accentColor = "green", headers }) => {
-  const headerBgColor = accentColor === "green" ? "bg-green-600" : "bg-blue-600";
+  const headerBgColor = accentColor === "green" ? "bg-green-700" : "bg-blue-700";
   const rowHoverColor = accentColor === "green" ? "hover:bg-green-50" : "hover:bg-blue-50";
+  const borderColor = accentColor === "green" ? "border-green-200" : "border-blue-200";
 
   return (
-    <div className="overflow-x-auto -mx-4 sm:mx-0 rounded-lg shadow-sm">
+    <div className="overflow-x-auto -mx-4 sm:mx-0 rounded-xl shadow-md">
       <div className="inline-block min-w-full align-middle px-4 sm:px-0">
-        <table className="min-w-full border-collapse border-2 border-gray-300 text-base sm:text-lg">
+        <table className={`min-w-full border-collapse border-2 ${borderColor} text-base sm:text-lg rounded-xl overflow-hidden`}>
           <thead>
             <tr className={headerBgColor}>
-              <th className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-left text-white font-bold whitespace-nowrap">{headers.id}</th>
-              <th className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-left text-white font-bold">{headers.parameter}</th>
-              <th className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-left text-white font-bold">{headers.value}</th>
+              <th className={`border ${borderColor} px-4 sm:px-6 py-4 sm:py-5 text-left text-white font-bold whitespace-nowrap tracking-wide uppercase text-sm sm:text-base`}>{headers.id}</th>
+              <th className={`border ${borderColor} px-4 sm:px-6 py-4 sm:py-5 text-left text-white font-bold tracking-wide uppercase text-sm sm:text-base`}>{headers.parameter}</th>
+              <th className={`border ${borderColor} px-4 sm:px-6 py-4 sm:py-5 text-left text-white font-bold tracking-wide uppercase text-sm sm:text-base`}>{headers.value}</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-gray-200">
             {data.map((item, index) => (
-              <tr key={item.id} className={`${index % 2 === 1 ? "bg-gray-100" : "bg-white"} ${rowHoverColor} transition-colors`}>
-                <td className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 whitespace-nowrap text-gray-900 font-semibold">{item.id}</td>
-                <td className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-gray-900 font-medium">{item.parameter}</td>
-                <td className="border-2 border-gray-300 px-3 sm:px-5 py-3 sm:py-4 text-gray-800 font-medium">{item.value}</td>
+              <tr key={item.id} className={`${index % 2 === 1 ? "bg-gray-50" : "bg-white"} ${rowHoverColor} transition-colors duration-150`}>
+                <td className={`border ${borderColor} px-4 sm:px-6 py-4 sm:py-5 whitespace-nowrap text-gray-800 font-bold text-base sm:text-lg`}>{item.id}</td>
+                <td className={`border ${borderColor} px-4 sm:px-6 py-4 sm:py-5 text-gray-900 font-semibold text-base sm:text-lg tracking-tight`}>{item.parameter}</td>
+                <td className={`border ${borderColor} px-4 sm:px-6 py-4 sm:py-5 text-gray-700 font-medium text-base sm:text-lg tabular-nums`}>{item.value}</td>
               </tr>
             ))}
           </tbody>
