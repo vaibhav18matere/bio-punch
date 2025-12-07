@@ -1,90 +1,146 @@
 "use client";
 
+const HINDI_SPECIFICATIONS = [
+  { id: "(i)", parameter: "साइटोकाइनिन", value: "0.02% w/v न्यूनतम" },
+  { id: "(ii)", parameter: "pH (10% घोल)", value: "6.5 ± 0.5" },
+  { id: "(iii)", parameter: "ऑर्गेनिक कार्बन", value: "0.911% w/v न्यूनतम" },
+  { id: "(iv)", parameter: "विशिष्ट गुरुत्व", value: "1.01 ± 0.02" },
+  { id: "(v)", parameter: "विलेयता", value: "100%" },
+  { id: "(vi)", parameter: "कुल घुलनशील ठोस पदार्थ", value: "0.151% w/v न्यूनतम" },
+];
+
+const ENGLISH_SPECIFICATIONS = [
+  { id: "(i)", parameter: "Cytokinin", value: "0.02% w/v min" },
+  { id: "(ii)", parameter: "pH (10% Solution)", value: "6.5 ± 0.5" },
+  { id: "(iii)", parameter: "Organic carbon", value: "0.911% w/v min" },
+  { id: "(iv)", parameter: "Specific gravity", value: "1.01 ± 0.02" },
+  { id: "(v)", parameter: "Solubility", value: "100%" },
+  { id: "(vi)", parameter: "Total dissolved solids", value: "0.151% w/v min" },
+];
+
+const SpecificationCard = ({ id, parameter, value, accentColor = "green" }) => {
+  const bgColor = accentColor === "green" ? "bg-green-50" : "bg-blue-50";
+  const borderColor = accentColor === "green" ? "border-green-200" : "border-blue-200";
+  const idBgColor = accentColor === "green" ? "bg-green-100" : "bg-blue-100";
+  const idTextColor = accentColor === "green" ? "text-green-700" : "text-blue-700";
+
+  return (
+    <div className={`${bgColor} ${borderColor} border rounded-lg p-3 sm:p-4`}>
+      <div className="flex items-start gap-2 sm:gap-3">
+        <span className={`${idBgColor} ${idTextColor} text-xs sm:text-sm font-semibold px-2 py-1 rounded shrink-0`}>
+          {id}
+        </span>
+        <div className="flex-1 min-w-0">
+          <p className="text-gray-800 font-medium text-sm sm:text-base break-words">{parameter}</p>
+          <p className="text-gray-600 text-sm sm:text-base mt-1 break-words">{value}</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const SpecificationTable = ({ data, accentColor = "green", headers }) => {
+  const headerBgColor = accentColor === "green" ? "bg-green-100" : "bg-blue-100";
+
+  return (
+    <div className="overflow-x-auto -mx-4 sm:mx-0">
+      <div className="inline-block min-w-full align-middle px-4 sm:px-0">
+        <table className="min-w-full border-collapse border border-gray-300 text-sm sm:text-base">
+          <thead>
+            <tr className={headerBgColor}>
+              <th className="border border-gray-300 px-2 sm:px-4 py-2 text-left whitespace-nowrap">{headers.id}</th>
+              <th className="border border-gray-300 px-2 sm:px-4 py-2 text-left">{headers.parameter}</th>
+              <th className="border border-gray-300 px-2 sm:px-4 py-2 text-left">{headers.value}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((item, index) => (
+              <tr key={item.id} className={index % 2 === 1 ? "bg-gray-50" : ""}>
+                <td className="border border-gray-300 px-2 sm:px-4 py-2 whitespace-nowrap">{item.id}</td>
+                <td className="border border-gray-300 px-2 sm:px-4 py-2">{item.parameter}</td>
+                <td className="border border-gray-300 px-2 sm:px-4 py-2">{item.value}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+};
+
+const SpecificationsSection = ({ title, data, accentColor, headers }) => {
+  return (
+    <div>
+      <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">{title}</h2>
+      
+      {/* Mobile: Card Layout */}
+      <div className="grid gap-2 sm:hidden">
+        {data.map((item) => (
+          <SpecificationCard
+            key={item.id}
+            id={item.id}
+            parameter={item.parameter}
+            value={item.value}
+            accentColor={accentColor}
+          />
+        ))}
+      </div>
+
+      {/* Desktop: Table Layout */}
+      <div className="hidden sm:block">
+        <SpecificationTable data={data} accentColor={accentColor} headers={headers} />
+      </div>
+    </div>
+  );
+};
+
 export default function BiostimulantInfo() {
   return (
-    <div className="min-h-screen from-green-50 via-white to-blue-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 py-6 sm:py-8 md:py-12 px-3 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         {/* Hindi Section */}
-        <div className="bg-white rounded-xl shadow-lg p-8 mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-6 text-center border-b-2 border-green-600 pb-4">
+        <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 mb-6 sm:mb-8">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-4 sm:mb-6 text-center border-b-2 border-green-600 pb-3 sm:pb-4">
             जैवउत्तेजक जानकारी
           </h1>
           
-          <div className="space-y-6">
-            <div>
-              <p className="text-lg text-gray-700 mb-2">
-                <span className="font-semibold">राजपत्र अधिसूचना संख्या और दिनांक:</span> S.O. 3741 (E) दिनांक 13-08-2025
+          <div className="space-y-4 sm:space-y-6">
+            <div className="space-y-2">
+              <p className="text-sm sm:text-base md:text-lg text-gray-700">
+                <span className="font-semibold block sm:inline">राजपत्र अधिसूचना संख्या और दिनांक:</span>{" "}
+                <span className="block sm:inline">S.O. 3741 (E) दिनांक 13-08-2025</span>
               </p>
             </div>
             
             <div>
-              <p className="text-lg text-gray-700 mb-2">
-                <span className="font-semibold">जैवउत्तेजक का शीर्षक:</span> (6) बायोस्टिमुलेंट साइटोकाइनिन 0.2% (लिक्विड)
+              <p className="text-sm sm:text-base md:text-lg text-gray-700">
+                <span className="font-semibold block sm:inline">जैवउत्तेजक का शीर्षक:</span>{" "}
+                <span className="block sm:inline">(6) बायोस्टिमुलेंट साइटोकाइनिन 0.2% (लिक्विड)</span>
               </p>
             </div>
             
-            <div className="bg-gray-50 rounded-lg p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">संरचना:</h2>
-              <ul className="space-y-2 text-gray-700">
-                <li>(i) साइटोकाइनिन (स्रोत: Zea mays कर्नेल): 0.02% w/v न्यूनतम</li>
-                <li>(ii) पोटैशियम सोर्बेट: 0.001% w/v न्यूनतम</li>
-                <li>(iii) डीमिनरलाइज्ड एक्वा, वजन प्रतिशत: QS</li>
-                <li>(iv) कुल (प्रतिशत): 100</li>
+            <div className="bg-gray-50 rounded-lg p-4 sm:p-6">
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">संरचना:</h2>
+              <ul className="space-y-2 text-gray-700 text-sm sm:text-base">
+                <li className="break-words">(i) साइटोकाइनिन (स्रोत: Zea mays कर्नेल): 0.02% w/v न्यूनतम</li>
+                <li className="break-words">(ii) पोटैशियम सोर्बेट: 0.001% w/v न्यूनतम</li>
+                <li className="break-words">(iii) डीमिनरलाइज्ड एक्वा, वजन प्रतिशत: QS</li>
+                <li className="break-words">(iv) कुल (प्रतिशत): 100</li>
               </ul>
             </div>
             
-            <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">विशेष विवरण</h2>
-              <div className="overflow-x-auto">
-                <table className="min-w-full border-collapse border border-gray-300">
-                  <thead>
-                    <tr className="bg-green-100">
-                      <th className="border border-gray-300 px-4 py-2 text-left">क्र. सं.</th>
-                      <th className="border border-gray-300 px-4 py-2 text-left">पैरामीटर</th>
-                      <th className="border border-gray-300 px-4 py-2 text-left">मान</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td className="border border-gray-300 px-4 py-2">(i)</td>
-                      <td className="border border-gray-300 px-4 py-2">साइटोकाइनिन</td>
-                      <td className="border border-gray-300 px-4 py-2">0.02% w/v न्यूनतम</td>
-                    </tr>
-                    <tr className="bg-gray-50">
-                      <td className="border border-gray-300 px-4 py-2">(ii)</td>
-                      <td className="border border-gray-300 px-4 py-2">pH (10% घोल)</td>
-                      <td className="border border-gray-300 px-4 py-2">6.5 ± 0.5</td>
-                    </tr>
-                    <tr>
-                      <td className="border border-gray-300 px-4 py-2">(iii)</td>
-                      <td className="border border-gray-300 px-4 py-2">ऑर्गेनिक कार्बन</td>
-                      <td className="border border-gray-300 px-4 py-2">0.911% w/v न्यूनतम</td>
-                    </tr>
-                    <tr className="bg-gray-50">
-                      <td className="border border-gray-300 px-4 py-2">(iv)</td>
-                      <td className="border border-gray-300 px-4 py-2">विशिष्ट गुरुत्व</td>
-                      <td className="border border-gray-300 px-4 py-2">1.01 ± 0.02</td>
-                    </tr>
-                    <tr>
-                      <td className="border border-gray-300 px-4 py-2">(v)</td>
-                      <td className="border border-gray-300 px-4 py-2">विलेयता</td>
-                      <td className="border border-gray-300 px-4 py-2">100%</td>
-                    </tr>
-                    <tr className="bg-gray-50">
-                      <td className="border border-gray-300 px-4 py-2">(vi)</td>
-                      <td className="border border-gray-300 px-4 py-2">कुल घुलनशील ठोस पदार्थ</td>
-                      <td className="border border-gray-300 px-4 py-2">0.151% w/v न्यूनतम</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <SpecificationsSection
+              title="विशेष विवरण"
+              data={HINDI_SPECIFICATIONS}
+              accentColor="green"
+              headers={{ id: "क्र. सं.", parameter: "पैरामीटर", value: "मान" }}
+            />
             
-            <div className="bg-blue-50 rounded-lg p-6">
-              <p className="text-gray-700 mb-2">
+            <div className="bg-blue-50 rounded-lg p-4 sm:p-6">
+              <p className="text-gray-700 mb-2 text-sm sm:text-base">
                 <span className="font-semibold">(a) फ़सल का नाम:</span> शिमला मिर्च (Capsicum)
               </p>
-              <p className="text-gray-700">
+              <p className="text-gray-700 text-sm sm:text-base">
                 <span className="font-semibold">(b) मात्रा / खुराक:</span> 750 ml/ha पर तीन पर्णीय छिड़काव
               </p>
             </div>
@@ -92,86 +148,48 @@ export default function BiostimulantInfo() {
         </div>
 
         {/* English Section */}
-        <div className="bg-white rounded-xl shadow-lg p-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-6 text-center border-b-2 border-blue-600 pb-4">
+        <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8">
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-4 sm:mb-6 text-center border-b-2 border-blue-600 pb-3 sm:pb-4">
             Biostimulant Information
           </h1>
           
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6">
             <div>
-              <p className="text-lg text-gray-700 mb-2">
-                <span className="font-semibold">Gazette Notification number and Date:</span> S.O. 3741 (E) Dated 13-08-2025
+              <p className="text-sm sm:text-base md:text-lg text-gray-700">
+                <span className="font-semibold block sm:inline">Gazette Notification number and Date:</span>{" "}
+                <span className="block sm:inline">S.O. 3741 (E) Dated 13-08-2025</span>
               </p>
             </div>
             
             <div>
-              <p className="text-lg text-gray-700 mb-2">
-                <span className="font-semibold">Title of Biostimulant:</span> (6) Cytokinin 0.2% (Liquid)
+              <p className="text-sm sm:text-base md:text-lg text-gray-700">
+                <span className="font-semibold block sm:inline">Title of Biostimulant:</span>{" "}
+                <span className="block sm:inline">(6) Cytokinin 0.2% (Liquid)</span>
               </p>
             </div>
             
-            <div className="bg-gray-50 rounded-lg p-6">
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Composition:</h2>
-              <ul className="space-y-2 text-gray-700">
-                <li>(i) Cytokinin (Source: Zea mays kernel): 0.02% w/v min</li>
-                <li>(ii) Potassium sorbate: 0.001% w/v min</li>
-                <li>(iii) Demineralized aqua per cent. by weight: QS</li>
-                <li>(iv) Total (per cent): 100</li>
+            <div className="bg-gray-50 rounded-lg p-4 sm:p-6">
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">Composition:</h2>
+              <ul className="space-y-2 text-gray-700 text-sm sm:text-base">
+                <li className="break-words">(i) Cytokinin (Source: Zea mays kernel): 0.02% w/v min</li>
+                <li className="break-words">(ii) Potassium sorbate: 0.001% w/v min</li>
+                <li className="break-words">(iii) Demineralized aqua per cent. by weight: QS</li>
+                <li className="break-words">(iv) Total (per cent): 100</li>
               </ul>
             </div>
             
-            <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4">Specifications</h2>
-              <div className="overflow-x-auto">
-                <table className="min-w-full border-collapse border border-gray-300">
-                  <thead>
-                    <tr className="bg-blue-100">
-                      <th className="border border-gray-300 px-4 py-2 text-left">S. No.</th>
-                      <th className="border border-gray-300 px-4 py-2 text-left">Parameters</th>
-                      <th className="border border-gray-300 px-4 py-2 text-left">Value</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td className="border border-gray-300 px-4 py-2">(i)</td>
-                      <td className="border border-gray-300 px-4 py-2">Cytokinin</td>
-                      <td className="border border-gray-300 px-4 py-2">0.02% w/v min</td>
-                    </tr>
-                    <tr className="bg-gray-50">
-                      <td className="border border-gray-300 px-4 py-2">(ii)</td>
-                      <td className="border border-gray-300 px-4 py-2">pH (10% Solution)</td>
-                      <td className="border border-gray-300 px-4 py-2">6.5 ± 0.5</td>
-                    </tr>
-                    <tr>
-                      <td className="border border-gray-300 px-4 py-2">(iii)</td>
-                      <td className="border border-gray-300 px-4 py-2">Organic carbon</td>
-                      <td className="border border-gray-300 px-4 py-2">0.911% w/v min</td>
-                    </tr>
-                    <tr className="bg-gray-50">
-                      <td className="border border-gray-300 px-4 py-2">(iv)</td>
-                      <td className="border border-gray-300 px-4 py-2">Specific gravity</td>
-                      <td className="border border-gray-300 px-4 py-2">1.01 ± 0.02</td>
-                    </tr>
-                    <tr>
-                      <td className="border border-gray-300 px-4 py-2">(v)</td>
-                      <td className="border border-gray-300 px-4 py-2">Solubility</td>
-                      <td className="border border-gray-300 px-4 py-2">100%</td>
-                    </tr>
-                    <tr className="bg-gray-50">
-                      <td className="border border-gray-300 px-4 py-2">(vi)</td>
-                      <td className="border border-gray-300 px-4 py-2">Total dissolved solids</td>
-                      <td className="border border-gray-300 px-4 py-2">0.151% w/v min</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            <SpecificationsSection
+              title="Specifications"
+              data={ENGLISH_SPECIFICATIONS}
+              accentColor="blue"
+              headers={{ id: "S. No.", parameter: "Parameters", value: "Value" }}
+            />
             
-            <div className="bg-blue-50 rounded-lg p-6">
-              <p className="text-gray-700 mb-2">
+            <div className="bg-blue-50 rounded-lg p-4 sm:p-6">
+              <p className="text-gray-700 mb-2 text-sm sm:text-base">
                 <span className="font-semibold">(a) Name of crop:</span> Capsicum
               </p>
-              <p className="text-gray-700">
+              <p className="text-gray-700 text-sm sm:text-base">
                 <span className="font-semibold">(b) Dose:</span> Three foliar applications at 750 ml/ha
               </p>
             </div>
