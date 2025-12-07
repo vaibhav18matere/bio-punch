@@ -1,40 +1,5 @@
 "use client";
 
-const HINDI_SPECIFICATIONS = [
-  { id: "(i)", parameter: "साइटोकाइनिन", value: "0.02% w/v न्यूनतम" },
-  { id: "(ii)", parameter: "pH (10% घोल)", value: "6.5 ± 0.5" },
-  { id: "(iii)", parameter: "ऑर्गेनिक कार्बन", value: "0.911% w/v न्यूनतम" },
-  { id: "(iv)", parameter: "विशिष्ट गुरुत्व", value: "1.01 ± 0.02" },
-  { id: "(v)", parameter: "विलेयता", value: "100%" },
-  { id: "(vi)", parameter: "कुल घुलनशील ठोस पदार्थ", value: "0.151% w/v न्यूनतम" },
-];
-
-const ENGLISH_SPECIFICATIONS = [
-  { id: "(i)", parameter: "Cytokinin", value: "0.02% w/v min" },
-  { id: "(ii)", parameter: "pH (10% Solution)", value: "6.5 ± 0.5" },
-  { id: "(iii)", parameter: "Organic carbon", value: "0.911% w/v min" },
-  { id: "(iv)", parameter: "Specific gravity", value: "1.01 ± 0.02" },
-  { id: "(v)", parameter: "Solubility", value: "100%" },
-  { id: "(vi)", parameter: "Total dissolved solids", value: "0.151% w/v min" },
-];
-
-const SpecificationsList = ({ title, data }) => {
-  return (
-    <div className="bg-gray-50 rounded-lg p-4 sm:p-6">
-      <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
-        {title}
-      </h2>
-      <ul className="space-y-2 text-gray-700 text-sm sm:text-base">
-        {data.map((item) => (
-          <li key={item.id}>
-            {item.id} {item.parameter}: {item.value}
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-};
-
 export default function BiostimulantInfo() {
   return (
     <div className="min-h-screen from-green-50 via-white to-blue-50 py-6 sm:py-8 md:py-12 px-3 sm:px-6 lg:px-8">
@@ -76,7 +41,19 @@ export default function BiostimulantInfo() {
               </ul>
             </div>
 
-            <SpecificationsList title="विशेष विवरण:" data={HINDI_SPECIFICATIONS} />
+            <div className="bg-gray-50 rounded-lg p-4 sm:p-6">
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
+                विशेष विवरण:
+              </h2>
+              <ul className="space-y-2 text-gray-700 text-sm sm:text-base">
+                <li><span>(i)</span> <span>साइटोकाइनिन:</span> <span>0.02% w/v न्यूनतम</span></li>
+                <li><span>(ii)</span> <span>pH (10% घोल):</span> <span>6.5 ± 0.5</span></li>
+                <li><span>(iii)</span> <span>ऑर्गेनिक कार्बन:</span> <span>0.911% w/v न्यूनतम</span></li>
+                <li><span>(iv)</span> <span>विशिष्ट गुरुत्व:</span> <span>1.01 ± 0.02</span></li>
+                <li><span>(v)</span> <span>विलेयता:</span> <span>100%</span></li>
+                <li><span>(vi)</span> <span>कुल घुलनशील ठोस पदार्थ:</span> <span>0.151% w/v न्यूनतम</span></li>
+              </ul>
+            </div>
 
             <div className="bg-blue-50 rounded-lg p-4 sm:p-6">
               <p className="text-gray-700 mb-2 text-sm sm:text-base">
@@ -125,7 +102,19 @@ export default function BiostimulantInfo() {
               </ul>
             </div>
 
-            <SpecificationsList title="Specifications:" data={ENGLISH_SPECIFICATIONS} />
+            <div className="bg-gray-50 rounded-lg p-4 sm:p-6">
+              <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
+                Specifications:
+              </h2>
+              <ul className="space-y-2 text-gray-700 text-sm sm:text-base">
+                <li><span>(i)</span> <span>Cytokinin:</span> <span>0.02% w/v min</span></li>
+                <li><span>(ii)</span> <span>pH (10% Solution):</span> <span>6.5 ± 0.5</span></li>
+                <li><span>(iii)</span> <span>Organic carbon:</span> <span>0.911% w/v min</span></li>
+                <li><span>(iv)</span> <span>Specific gravity:</span> <span>1.01 ± 0.02</span></li>
+                <li><span>(v)</span> <span>Solubility:</span> <span>100%</span></li>
+                <li><span>(vi)</span> <span>Total dissolved solids:</span> <span>0.151% w/v min</span></li>
+              </ul>
+            </div>
 
             <div className="bg-blue-50 rounded-lg p-4 sm:p-6">
               <p className="text-gray-700 mb-2 text-sm sm:text-base">
