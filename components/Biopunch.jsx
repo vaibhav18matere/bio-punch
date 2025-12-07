@@ -1,80 +1,36 @@
 "use client";
 
-const createSpecification = (id, parameter, value) => ({ id, parameter, value });
-
 const HINDI_SPECIFICATIONS = [
-  createSpecification("(i)", "साइटोकाइनिन", "0.02% w/v न्यूनतम"),
-  createSpecification("(ii)", "pH (10% घोल)", "6.5 ± 0.5"),
-  createSpecification("(iii)", "ऑर्गेनिक कार्बन", "0.911% w/v न्यूनतम"),
-  createSpecification("(iv)", "विशिष्ट गुरुत्व", "1.01 ± 0.02"),
-  createSpecification("(v)", "विलेयता", "100%"),
-  createSpecification("(vi)", "कुल घुलनशील ठोस पदार्थ", "0.151% w/v न्यूनतम"),
+  { id: "(i)", parameter: "साइटोकाइनिन", value: "0.02% w/v न्यूनतम" },
+  { id: "(ii)", parameter: "pH (10% घोल)", value: "6.5 ± 0.5" },
+  { id: "(iii)", parameter: "ऑर्गेनिक कार्बन", value: "0.911% w/v न्यूनतम" },
+  { id: "(iv)", parameter: "विशिष्ट गुरुत्व", value: "1.01 ± 0.02" },
+  { id: "(v)", parameter: "विलेयता", value: "100%" },
+  { id: "(vi)", parameter: "कुल घुलनशील ठोस पदार्थ", value: "0.151% w/v न्यूनतम" },
 ];
 
 const ENGLISH_SPECIFICATIONS = [
-  createSpecification("(i)", "Cytokinin", "0.02% w/v min"),
-  createSpecification("(ii)", "pH (10% Solution)", "6.5 ± 0.5"),
-  createSpecification("(iii)", "Organic carbon", "0.911% w/v min"),
-  createSpecification("(iv)", "Specific gravity", "1.01 ± 0.02"),
-  createSpecification("(v)", "Solubility", "100%"),
-  createSpecification("(vi)", "Total dissolved solids", "0.151% w/v min"),
+  { id: "(i)", parameter: "Cytokinin", value: "0.02% w/v min" },
+  { id: "(ii)", parameter: "pH (10% Solution)", value: "6.5 ± 0.5" },
+  { id: "(iii)", parameter: "Organic carbon", value: "0.911% w/v min" },
+  { id: "(iv)", parameter: "Specific gravity", value: "1.01 ± 0.02" },
+  { id: "(v)", parameter: "Solubility", value: "100%" },
+  { id: "(vi)", parameter: "Total dissolved solids", value: "0.151% w/v min" },
 ];
 
-const SpecificationTable = ({ data, headers, accentColor = "green" }) => {
-  const headerBgClass = accentColor === "green" ? "bg-green-700" : "bg-blue-700";
-  const hoverBgClass = accentColor === "green" ? "hover:bg-green-50" : "hover:bg-blue-50";
-
+const SpecificationsList = ({ title, data }) => {
   return (
-    <div className="overflow-x-auto rounded-lg shadow-md">
-      <table className="w-full border-collapse text-left">
-        <thead>
-          <tr className={headerBgClass}>
-            <th className="px-2 py-2 sm:px-4 sm:py-3 text-white font-bold uppercase text-xs sm:text-sm whitespace-nowrap">
-              {headers.id}
-            </th>
-            <th className="px-2 py-2 sm:px-4 sm:py-3 text-white font-bold uppercase text-xs sm:text-sm">
-              {headers.parameter}
-            </th>
-            <th className="px-2 py-2 sm:px-4 sm:py-3 text-white font-bold uppercase text-xs sm:text-sm">
-              {headers.value}
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {data.map((row, index) => (
-            <tr
-              key={row.id}
-              className={`
-                ${index % 2 === 1 ? "bg-gray-50" : "bg-white"}
-                ${hoverBgClass}
-                transition-colors duration-150
-                border-b border-gray-200 last:border-b-0
-              `}
-            >
-              <td className="px-2 py-2 sm:px-4 sm:py-3 font-bold text-xs sm:text-sm whitespace-nowrap text-gray-900">
-                {row.id}
-              </td>
-              <td className="px-2 py-2 sm:px-4 sm:py-3 font-semibold text-xs sm:text-sm text-gray-800">
-                {row.parameter}
-              </td>
-              <td className="px-2 py-2 sm:px-4 sm:py-3 text-xs sm:text-sm text-gray-700">
-                {row.value}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-};
-
-const SpecificationsSection = ({ title, data, accentColor, headers }) => {
-  return (
-    <div>
+    <div className="bg-gray-50 rounded-lg p-4 sm:p-6">
       <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-3 sm:mb-4">
         {title}
       </h2>
-      <SpecificationTable data={data} headers={headers} accentColor={accentColor} />
+      <ul className="space-y-2 text-gray-700 text-sm sm:text-base">
+        {data.map((item) => (
+          <li key={item.id}>
+            {item.id} {item.parameter}: {item.value}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };
@@ -120,12 +76,7 @@ export default function BiostimulantInfo() {
               </ul>
             </div>
 
-            <SpecificationsSection
-              title="विशेष विवरण"
-              data={HINDI_SPECIFICATIONS}
-              accentColor="green"
-              headers={{ id: "क्र. सं.", parameter: "पैरामीटर", value: "मान" }}
-            />
+            <SpecificationsList title="विशेष विवरण:" data={HINDI_SPECIFICATIONS} />
 
             <div className="bg-blue-50 rounded-lg p-4 sm:p-6">
               <p className="text-gray-700 mb-2 text-sm sm:text-base">
@@ -174,12 +125,7 @@ export default function BiostimulantInfo() {
               </ul>
             </div>
 
-            <SpecificationsSection
-              title="Specifications"
-              data={ENGLISH_SPECIFICATIONS}
-              accentColor="blue"
-              headers={{ id: "S. No.", parameter: "Parameters", value: "Value" }}
-            />
+            <SpecificationsList title="Specifications:" data={ENGLISH_SPECIFICATIONS} />
 
             <div className="bg-blue-50 rounded-lg p-4 sm:p-6">
               <p className="text-gray-700 mb-2 text-sm sm:text-base">
