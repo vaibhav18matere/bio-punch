@@ -32,8 +32,16 @@ const SpecificationTable = ({ data, headers, accentColor = "green" }) => {
   const headerBgColor = accentColor === "green" ? "#15803d" : "#1d4ed8";
 
   return (
-    <TableContainer component={Paper} sx={{ borderRadius: 2, boxShadow: 3 }}>
-      <Table sx={{ minWidth: 650 }} aria-label="specifications table">
+    <TableContainer 
+      component={Paper} 
+      sx={{ 
+        borderRadius: 2, 
+        boxShadow: 3,
+        overflowX: "auto",
+        WebkitOverflowScrolling: "touch",
+      }}
+    >
+      <Table sx={{ minWidth: { xs: 300, sm: 500, md: 650 } }} aria-label="specifications table">
         <TableHead>
           <TableRow sx={{ backgroundColor: headerBgColor }}>
             <TableCell
@@ -41,7 +49,9 @@ const SpecificationTable = ({ data, headers, accentColor = "green" }) => {
                 color: "white",
                 fontWeight: "bold",
                 textTransform: "uppercase",
-                fontSize: { xs: "0.875rem", sm: "1rem" },
+                fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
+                padding: { xs: "8px 6px", sm: "12px 16px" },
+                whiteSpace: "nowrap",
               }}
             >
               {headers.id}
@@ -51,7 +61,8 @@ const SpecificationTable = ({ data, headers, accentColor = "green" }) => {
                 color: "white",
                 fontWeight: "bold",
                 textTransform: "uppercase",
-                fontSize: { xs: "0.875rem", sm: "1rem" },
+                fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
+                padding: { xs: "8px 6px", sm: "12px 16px" },
               }}
             >
               {headers.parameter}
@@ -61,7 +72,8 @@ const SpecificationTable = ({ data, headers, accentColor = "green" }) => {
                 color: "white",
                 fontWeight: "bold",
                 textTransform: "uppercase",
-                fontSize: { xs: "0.875rem", sm: "1rem" },
+                fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
+                padding: { xs: "8px 6px", sm: "12px 16px" },
               }}
             >
               {headers.value}
@@ -83,14 +95,30 @@ const SpecificationTable = ({ data, headers, accentColor = "green" }) => {
               <TableCell
                 component="th"
                 scope="row"
-                sx={{ fontWeight: "bold", fontSize: { xs: "0.875rem", sm: "1rem" } }}
+                sx={{ 
+                  fontWeight: "bold", 
+                  fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
+                  padding: { xs: "8px 6px", sm: "12px 16px" },
+                  whiteSpace: "nowrap",
+                }}
               >
                 {row.id}
               </TableCell>
-              <TableCell sx={{ fontWeight: 600, fontSize: { xs: "0.875rem", sm: "1rem" } }}>
+              <TableCell 
+                sx={{ 
+                  fontWeight: 600, 
+                  fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
+                  padding: { xs: "8px 6px", sm: "12px 16px" },
+                }}
+              >
                 {row.parameter}
               </TableCell>
-              <TableCell sx={{ fontSize: { xs: "0.875rem", sm: "1rem" } }}>
+              <TableCell 
+                sx={{ 
+                  fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
+                  padding: { xs: "8px 6px", sm: "12px 16px" },
+                }}
+              >
                 {row.value}
               </TableCell>
             </TableRow>
