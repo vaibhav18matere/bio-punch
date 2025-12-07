@@ -1,13 +1,5 @@
 "use client";
 
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-
 const createSpecification = (id, parameter, value) => ({ id, parameter, value });
 
 const HINDI_SPECIFICATIONS = [
@@ -29,103 +21,50 @@ const ENGLISH_SPECIFICATIONS = [
 ];
 
 const SpecificationTable = ({ data, headers, accentColor = "green" }) => {
-  const headerBgColor = accentColor === "green" ? "#15803d" : "#1d4ed8";
+  const headerBgClass = accentColor === "green" ? "bg-green-700" : "bg-blue-700";
+  const hoverBgClass = accentColor === "green" ? "hover:bg-green-50" : "hover:bg-blue-50";
 
   return (
-    <TableContainer 
-      component={Paper} 
-      sx={{ 
-        borderRadius: 2, 
-        boxShadow: 3,
-        overflowX: "auto",
-        WebkitOverflowScrolling: "touch",
-      }}
-    >
-      <Table sx={{ minWidth: { xs: 300, sm: 500, md: 650 } }} aria-label="specifications table">
-        <TableHead>
-          <TableRow sx={{ backgroundColor: headerBgColor }}>
-            <TableCell
-              sx={{
-                color: "white",
-                fontWeight: "bold",
-                textTransform: "uppercase",
-                fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
-                padding: { xs: "8px 6px", sm: "12px 16px" },
-                whiteSpace: "nowrap",
-              }}
-            >
+    <div className="overflow-x-auto rounded-lg shadow-md">
+      <table className="w-full border-collapse text-left">
+        <thead>
+          <tr className={headerBgClass}>
+            <th className="px-2 py-2 sm:px-4 sm:py-3 text-white font-bold uppercase text-xs sm:text-sm whitespace-nowrap">
               {headers.id}
-            </TableCell>
-            <TableCell
-              sx={{
-                color: "white",
-                fontWeight: "bold",
-                textTransform: "uppercase",
-                fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
-                padding: { xs: "8px 6px", sm: "12px 16px" },
-              }}
-            >
+            </th>
+            <th className="px-2 py-2 sm:px-4 sm:py-3 text-white font-bold uppercase text-xs sm:text-sm">
               {headers.parameter}
-            </TableCell>
-            <TableCell
-              sx={{
-                color: "white",
-                fontWeight: "bold",
-                textTransform: "uppercase",
-                fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
-                padding: { xs: "8px 6px", sm: "12px 16px" },
-              }}
-            >
+            </th>
+            <th className="px-2 py-2 sm:px-4 sm:py-3 text-white font-bold uppercase text-xs sm:text-sm">
               {headers.value}
-            </TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
           {data.map((row, index) => (
-            <TableRow
+            <tr
               key={row.id}
-              sx={{
-                backgroundColor: index % 2 === 1 ? "#f9fafb" : "white",
-                "&:hover": {
-                  backgroundColor: accentColor === "green" ? "#f0fdf4" : "#eff6ff",
-                },
-                "&:last-child td, &:last-child th": { border: 0 },
-              }}
+              className={`
+                ${index % 2 === 1 ? "bg-gray-50" : "bg-white"}
+                ${hoverBgClass}
+                transition-colors duration-150
+                border-b border-gray-200 last:border-b-0
+              `}
             >
-              <TableCell
-                component="th"
-                scope="row"
-                sx={{ 
-                  fontWeight: "bold", 
-                  fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
-                  padding: { xs: "8px 6px", sm: "12px 16px" },
-                  whiteSpace: "nowrap",
-                }}
-              >
+              <td className="px-2 py-2 sm:px-4 sm:py-3 font-bold text-xs sm:text-sm whitespace-nowrap text-gray-900">
                 {row.id}
-              </TableCell>
-              <TableCell 
-                sx={{ 
-                  fontWeight: 600, 
-                  fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
-                  padding: { xs: "8px 6px", sm: "12px 16px" },
-                }}
-              >
+              </td>
+              <td className="px-2 py-2 sm:px-4 sm:py-3 font-semibold text-xs sm:text-sm text-gray-800">
                 {row.parameter}
-              </TableCell>
-              <TableCell 
-                sx={{ 
-                  fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
-                  padding: { xs: "8px 6px", sm: "12px 16px" },
-                }}
-              >
+              </td>
+              <td className="px-2 py-2 sm:px-4 sm:py-3 text-xs sm:text-sm text-gray-700">
                 {row.value}
-              </TableCell>
-            </TableRow>
+              </td>
+            </tr>
           ))}
-        </TableBody>
-      </Table>
-    </TableContainer>
+        </tbody>
+      </table>
+    </div>
   );
 };
 
@@ -142,7 +81,7 @@ const SpecificationsSection = ({ title, data, accentColor, headers }) => {
 
 export default function BiostimulantInfo() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50 py-6 sm:py-8 md:py-12 px-3 sm:px-6 lg:px-8">
+    <div className="min-h-screen from-green-50 via-white to-blue-50 py-6 sm:py-8 md:py-12 px-3 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         {/* Hindi Section */}
         <div className="bg-white rounded-xl shadow-lg p-4 sm:p-6 md:p-8 mb-6 sm:mb-8">
